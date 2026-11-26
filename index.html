@@ -61,7 +61,7 @@
             <!-- Tombol Pengaturan Link GitHub (Kanan Atas) -->
             <div class="absolute top-4 right-4 z-30">
                 <button @click="showConfigModal = true" 
-                        title="Pengaturan Link GitHub Antar Portal (A, B, C)"
+                        title="Pengaturan Link GitHub Antar Portal (A, B, C, D)"
                         class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-600 flex items-center justify-center shadow-sm transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
@@ -209,7 +209,8 @@
         <div class="bottom-sheet fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-[#d4e157] rounded-t-3xl p-7 z-50 shadow-[0_-10px_40px_rgba(0,0,0,0.3)]" 
              :class="menuOpen ? 'sheet-visible' : 'sheet-hidden'">
             <div class="w-16 h-1.5 bg-black/20 rounded-full mx-auto mb-5"></div>
-            
+            <p class="text-center text-xs font-extrabold uppercase tracking-wider text-slate-800 mb-4">
+                Navigasi Antar Portal Vapeboss
             </p>
             <div class="space-y-4 flex flex-col items-center">
                 <!-- A1. Halaman Utama (Internal di Script A) -->
@@ -239,6 +240,13 @@
                     Portal Checker (C)
                     <span class="block text-[10px] font-sans font-bold text-blue-900 uppercase tracking-wider">Scan Barcode &amp; Verifikasi</span>
                 </a>
+
+                <!-- D. Menuju Script D (Portal Barcode) -->
+                <a :href="config.barcodeUrl" 
+                   class="w-full max-w-[280px] border-y-4 border-purple-700 py-2.5 text-purple-800 font-bold text-2xl font-serif tracking-wide hover:bg-black/5 transition-colors text-center block no-underline">
+                    Portal Barcode (D)
+                    <span class="block text-[10px] font-sans font-bold text-purple-900 uppercase tracking-wider">Cetak Label &amp; Antrean Zebra</span>
+                </a>
             </div>
             <div class="mt-5 text-center">
                 <button @click="menuOpen = false" class="text-xs font-extrabold text-slate-800 hover:text-black underline">
@@ -251,7 +259,7 @@
         <div v-if="showConfigModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
             <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200">
                 <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
-                    <h3 class="font-extrabold text-sm text-slate-800 uppercase">Link Antar Portal (A, B, C)</h3>
+                    <h3 class="font-extrabold text-sm text-slate-800 uppercase">Link Antar Portal (A, B, C, D)</h3>
                     <button @click="showConfigModal = false" class="text-slate-400 hover:text-slate-700 font-black">✕</button>
                 </div>
                 <div class="space-y-3 text-left">
@@ -268,6 +276,11 @@
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 mb-1">URL Portal C (Portal Checker)</label>
                         <input type="text" v-model="config.checkerUrl" 
+                               class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium text-slate-800 focus:border-blue-600 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">URL Portal D (Portal Barcode)</label>
+                        <input type="text" v-model="config.barcodeUrl" 
                                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium text-slate-800 focus:border-blue-600 outline-none">
                     </div>
                 </div>
@@ -314,12 +327,13 @@
                     selectedRuteShift: 'Semua Shift',
                     toasts: [],
 
-                    // Konfigurasi URL Antar Script A, B, dan C
-                    config: savedConfig || {
+                    // Konfigurasi URL Antar Script A, B, C, dan D
+                    config: Object.assign({
                         homeUrl: 'https://byteandbay.github.io/portal-utama/',
                         pickerUrl: 'https://byteandbay.github.io/picker-webapp/',
-                        checkerUrl: 'https://byteandbay.github.io/portal-checker/'
-                    }
+                        checkerUrl: 'https://byteandbay.github.io/portal-checker/',
+                        barcodeUrl: 'https://byteandbay.github.io/portal-barcode/'
+                    }, savedConfig || {})
                 };
             },
             computed: {
@@ -428,7 +442,8 @@
                     this.config = {
                         homeUrl: 'https://byteandbay.github.io/portal-utama/',
                         pickerUrl: 'https://byteandbay.github.io/picker-webapp/',
-                        checkerUrl: 'https://byteandbay.github.io/portal-checker/'
+                        checkerUrl: 'https://byteandbay.github.io/portal-checker/',
+                        barcodeUrl: 'https://byteandbay.github.io/portal-barcode/'
                     };
                     this.saveConfig();
                 }
